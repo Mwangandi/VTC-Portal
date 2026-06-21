@@ -1,0 +1,134 @@
+.staff-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Welcome banner ─────────────────────────────────────────────── */
+.staff-dashboard__banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #1e5ab8 100%);
+  border-radius: 14px;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #fff;
+}
+.staff-dashboard__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 .35rem;
+  color: #fff;
+}
+.staff-dashboard__title span { color: #fde68a; }
+.staff-dashboard__subtitle   { margin: 0; opacity: .85; font-size: .95rem; }
+.staff-dashboard__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ── Stat cards ─────────────────────────────────────────────────── */
+.staff-dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+.staff-dashboard__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  padding: 1rem 0.85rem;
+  border-top: 4px solid transparent;
+}
+.staff-dashboard__stat--total   { border-top-color: var(--primary, #1e6b3d); }
+.staff-dashboard__stat--approved { border-top-color: var(--primary,   #1e6b3d); }
+.staff-dashboard__stat--review  { border-top-color: var(--warning,   #e67e22); }
+.staff-dashboard__stat--rejected { border-top-color: var(--danger,    #c0392b); }
+.staff-dashboard__stat--new     { border-top-color: #6366f1; }
+
+.staff-dashboard__stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.staff-dashboard__stat-icon svg { width: 22px; height: 22px; }
+
+.staff-dashboard__stat--total    .staff-dashboard__stat-icon { background: #e8f5ee; color: var(--primary, #1e6b3d); }
+.staff-dashboard__stat--approved .staff-dashboard__stat-icon { background: #dcfce7; color: var(--primary,   #1e6b3d); }
+.staff-dashboard__stat--review   .staff-dashboard__stat-icon { background: #fef3c7; color: #b45309; }
+.staff-dashboard__stat--rejected .staff-dashboard__stat-icon { background: #fee2e2; color: var(--danger,    #c0392b); }
+.staff-dashboard__stat--new      .staff-dashboard__stat-icon { background: #eef2ff; color: #6366f1; }
+
+.staff-dashboard__stat-body { min-width: 0; }
+.staff-dashboard__stat-label {
+  margin: 0 0 .2rem;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted, #6b7280);
+}
+.staff-dashboard__stat-value {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text, #212529);
+  line-height: 1;
+}
+
+/* ── Section ────────────────────────────────────────────────────── */
+.staff-dashboard__section { display: flex; flex-direction: column; gap: 1rem; }
+.staff-dashboard__section-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Chart card ─────────────────────────────────────────────────── */
+.staff-dashboard__card {
+  background: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .staff-dashboard__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .staff-dashboard__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .staff-dashboard__banner { padding: 1.5rem; }
+  .staff-dashboard__title  { font-size: 1.25rem; }
+  .staff-dashboard__avatar { width: 48px; height: 48px; font-size: 1.3rem; }
+  .staff-dashboard__stats  { grid-template-columns: repeat(2, 1fr); }
+}

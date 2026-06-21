@@ -1,0 +1,187 @@
+.admletter-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  font-family: var(--font, 'Work Sans', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header */
+.admletter-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admletter-page__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text, #1e293b);
+}
+
+.admletter-page__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #64748b);
+}
+
+/* Actions Header Block */
+.admletter-page__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Card */
+.admletter-card {
+  background: var(--surface-1, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admletter-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text, #1e293b);
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+/* Info Grid */
+.admletter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+}
+
+.admletter-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admletter-grid dt {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+}
+
+.admletter-grid dd {
+  font-size: 0.95rem;
+  color: var(--text, #1e293b);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Viewport Preview Area */
+.admview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.admview-iframe {
+  width: 100%;
+  height: 650px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+/* Unified Buttons conforming to index.css and portal theme */
+.admbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+  text-decoration: none;
+}
+
+.admbtn--primary {
+  background: var(--accent, #f5a623);
+  color: #fff;
+  border: none;
+}
+
+.admbtn--primary:hover {
+  background: #e0941b;
+}
+
+.admbtn--secondary {
+  background: #fff;
+  color: var(--text, #1e293b);
+  border: 1px solid var(--border, #e2e8f0);
+}
+
+.admbtn--secondary:hover {
+  background: #f8fafc;
+}
+
+/* Alert State styling matches Chpw Page exactly */
+.admletter-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.admletter-alert svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.admletter-alert--success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.admletter-alert--warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* Media query adaptation */
+@media (max-width: 600px) {
+  .admletter-page {
+    padding: 1rem 1rem 2.5rem;
+  }
+  .admletter-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .admletter-page__actions {
+    width: 100%;
+  }
+  .admletter-page__actions > * {
+    flex: 1;
+  }
+  .admview-iframe {
+    height: 450px;
+  }
+}

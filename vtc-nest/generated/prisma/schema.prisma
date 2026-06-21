@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model LocalUser {
+  id               Int      @id @default(autoincrement())
+  full_name        String
+  email            String   @unique
+  admission_number String?  @unique
+  phone            String?
+  role             String   @default("Student")
+  enabled          Boolean  @default(true)
+  password_hash    String
+  vtc_center       String?
+  vtc_course       String?
+  academic_stage   String?
+  frappe_app_id    String?  @unique
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  @@map("local_users")
+}
+
+model Announcement {
+  id         Int      @id @default(autoincrement())
+  title      String
+  body       String
+  images     String   @default("[]")
+  author     String   @default("Staff")
+  published  Boolean  @default(true)
+  vtc_center String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("announcements")
+}

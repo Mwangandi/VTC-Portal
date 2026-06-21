@@ -1,0 +1,511 @@
+/* Fee Structure Page Custom Stylesheet */
+
+.fees-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 3.5rem;
+  font-family: var(--font, 'Work Sans', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header styling */
+.fees-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .fees-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.fees-title-block {
+  min-width: 0;
+}
+
+.fees-title {
+  font-family: var(--font-heading, 'Varela Round', system-ui, sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.fees-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Actions in header */
+.fees-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fees-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font, inherit);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.fees-btn--secondary {
+  background: #ffffff;
+  color: var(--text, #212529);
+  border: 1px solid var(--border, #d1d9e0);
+}
+
+.fees-btn--secondary:hover {
+  background: #f8f9fa;
+  border-color: #b0bac2;
+}
+
+.fees-btn--primary {
+  background: var(--primary, #1e6b3d);
+  color: #ffffff;
+  border: 1px solid var(--primary, #1e6b3d);
+}
+
+.fees-btn--primary:hover {
+  background: var(--primary-dk, #155230);
+  border-color: var(--primary-dk, #155230);
+}
+
+/* Capitation high-contrast banner */
+.fees-capitation-banner {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: start;
+  gap: 0.85rem;
+}
+
+.fees-capitation-banner svg {
+  color: var(--primary, #1e6b3d);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.fees-capitation-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #14532d;
+  margin: 0 0 0.25rem;
+}
+
+.fees-capitation-desc {
+  font-size: 0.8rem;
+  color: #166534;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Grids and Main Panels */
+.fees-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .fees-grid {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.fees-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fees-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #d1d9e0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow, 0 2px 8px rgba(0,0,0,.08));
+}
+
+.fees-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border, #d1d9e0);
+  margin-bottom: 1rem;
+}
+
+.fees-card__title {
+  font-family: var(--font-heading, 'Varela Round', system-ui, sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fees-card__badge {
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted, #6c757d);
+  background: #f1f4f8;
+  border: 1px solid var(--border, #d1d9e0);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+/* Fee Breakdowns Rows */
+.fees-breakdowns {
+  display: flex;
+  flex-direction: column;
+}
+
+.fees-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.5rem;
+  border-bottom: 1px solid #f1f4f8;
+  transition: background-color 0.15s;
+  border-radius: 6px;
+}
+
+.fees-row:hover {
+  background: #fafbfc;
+}
+
+.fees-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.fees-row-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text, #212529);
+  margin: 0;
+}
+
+.fees-row-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0.2rem 0 0;
+  line-height: 1.4;
+}
+
+.fees-row-value {
+  font-family: monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  white-space: nowrap;
+  background: #f1f4f8;
+  border: 1px solid var(--border, #d1d9e0);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* Gross Total Annual Fees */
+.fees-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0.75rem;
+  background: #f4f6f9;
+  border-top: 1px dashed var(--border, #d1d9e0);
+  border-radius: 8px;
+  margin-top: 0.85rem;
+}
+
+.fees-summary-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary, #0d2b52);
+}
+
+.fees-summary-value {
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+}
+
+/* County Subsidized Credit */
+.fees-credit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0.75rem;
+  background: #e8f5ee;
+  border: 1px solid #d8ede1;
+  border-radius: 8px;
+  color: var(--primary, #1e6b3d);
+  margin-top: 0.6rem;
+}
+
+.fees-credit-label {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.fees-credit-value {
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Net Fees Payable Block */
+.fees-net-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0.75rem 0.5rem;
+  border-top: 2px solid var(--border, #d1d9e0);
+  margin-top: 0.85rem;
+}
+
+.fees-net-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+}
+
+.fees-net-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0.15rem 0 0;
+}
+
+.fees-net-value {
+  font-family: monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1e5ab8;
+}
+
+/* Regulations policies */
+.fees-policies {
+  background: #f8f9fa;
+  border: 1px solid var(--border, #d1d9e0);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+.fees-policies-title {
+  font-family: var(--font-heading, inherit);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary, #0d2b52);
+  margin: 0 0 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fees-policies-list {
+  padding-left: 0;
+  list-style-type: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fees-policies-list li {
+  font-size: 0.82rem;
+  color: var(--text, #212529);
+  line-height: 1.45;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.fees-policies-list li::before {
+  content: "•";
+  color: var(--primary, #1e6b3d);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.fees-policies-list li strong {
+  color: var(--secondary, #0d2b52);
+}
+
+/* Sidebar Columns */
+.fees-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fees-dl {
+  display: flex;
+  flex-direction: column;
+}
+
+.fees-dl-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f4f8;
+}
+
+.fees-dl-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fees-dl-row:first-child {
+  padding-top: 0;
+}
+
+.fees-dl-dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #6c757d);
+  margin-bottom: 0.2rem;
+}
+
+.fees-dl-dd {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text, #212529);
+  margin: 0;
+}
+
+/* Bank Account Cards */
+.fees-bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fees-bank-card {
+  padding: 1rem;
+  background: #f8f9fa;
+  border: 1px solid var(--border, #d1d9e0);
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+
+.fees-bank-card:hover {
+  border-color: #b0bac2;
+}
+
+.fees-bank-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0;
+}
+
+.fees-bank-branch {
+  font-size: 0.74rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0.15rem 0 0;
+}
+
+.fees-bank-account-box {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e1e6eb;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+}
+
+.fees-bank-account-label {
+  font-size: 0.7rem;
+  color: var(--text-muted, #6c757d);
+  font-weight: 500;
+}
+
+.fees-bank-account-num {
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text, #212529);
+  user-select: all;
+}
+
+/* Mpesa Multi-column Paybill box */
+.fees-paybill-box {
+  background: #eef7f2;
+  border: 1px solid #d8ede1;
+  padding: 0.85rem;
+  border-radius: 10px;
+  margin-top: 0.65rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .fees-paybill-box {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fees-paybill-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+@media (min-width: 480px) {
+  .fees-paybill-col:last-child {
+    border-left: 1px solid rgba(30, 107, 61, 0.15);
+    padding-left: 0.85rem;
+  }
+}
+
+.fees-paybill-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--primary, #1e6b3d);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fees-paybill-value {
+  font-family: monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--secondary, #0d2b52);
+  user-select: all;
+}

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocational Training Center Application – Taita Taveta County</title>
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --primary:       #1e6b3d;
+      --primary-light: #2d9558;
+      --secondary:     #0d2b52;
+      --accent:        #f5a623;
+      --danger:        #c0392b;
+      --bg:            #f4f6f9;
+      --card:          #ffffff;
+      --border:        #dce3ec;
+      --text:          #1a2332;
+      --muted:         #6b7585;
+      --shadow:        0 2px 12px rgba(0,0,0,.08);
+      --radius:        8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ── Sticky Header ── */
+    .portal-header {
+      background: #fff;
+      border-bottom: 4px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .coa {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+    .header-text { flex: 1; }
+    .county-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .county-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 1px;
+    }
+    .portal-nav { display: flex; gap: 6px; }
+    .nav-link {
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: var(--bg); color: var(--primary); }
+    .nav-link.active { background: var(--primary); color: #fff !important; }
+
+    /* ── Page Wrapper ── */
+    .page-wrap {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+
+    /* ── Form Card ── */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .form-card-header {
+      background: var(--secondary);
+      padding: 20px 32px;
+    }
+    .form-card-header h1 {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .form-card-body { padding: 28px 32px; }
+
+    /* Intro Banner */
+    .intro-banner {
+      background: #eaf4f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .intro-banner p:last-child { margin-top: 6px; color: var(--muted); font-size: 0.82rem; }
+
+    /* ── Section Heading ── */
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+      margin: 28px 0 16px;
+    }
+    .section-heading:first-of-type { margin-top: 0; }
+    .section-heading.red  { color: var(--danger); border-color: var(--danger); }
+    .section-heading.caps { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
+    /* ── Grid Row ── */
+    .row { display: grid; gap: 16px; }
+    .row.col2 { grid-template-columns: 1fr 1fr; }
+    .row.col3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 640px) {
+      .row.col2, .row.col3 { grid-template-columns: 1fr; }
+    }
+
+    /* ── Field ── */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field label .req { color: var(--accent); margin-left: 2px; }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fafbfc;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30,107,61,.14);
+      outline: none;
+      background: #fff;
+    }
+    .field input[readonly],
+    .field select[readonly],
+    .field input:disabled,
+    .field select:disabled {
+      background: #f0f3f7;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236b7585' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+    .field .hint { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Attach field ── */
+    .attach-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .attach-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+      transition: background .15s;
+    }
+    .attach-btn:hover { background: var(--primary-light); }
+    .attach-btn input[type="file"] { display: none; }
+    .attach-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .attach-name.has-file { color: var(--primary); font-weight: 500; }
+
+    /* ── Status Badge ── */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e3f0ff;
+      color: #1565c0;
+    }
+
+    /* ── Alert / Validation ── */
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      margin-top: 2px;
+      display: none;
+    }
+    .field.invalid input,
+    .field.invalid select { border-color: var(--danger) !important; }
+    .field.invalid .field-error { display: block; }
+
+    /* ── Loading spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer Buttons ── */
+    .form-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #fafbfc;
+    }
+    .btn-discard {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 5px;
+      font-weight: 600;
+      padding: 8px 20px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-discard:hover { background: var(--bg); border-color: #aab; }
+    .btn-submit {
+      background: var(--secondary);
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      font-weight: 600;
+      padding: 8px 28px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background .15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit:hover:not(:disabled) { background: #0a1f3d; }
+    .btn-submit:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* ── Global Alert Banner ── */
+    .alert {
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .alert.error { background: #ffebee; color: var(--danger); border-left: 4px solid var(--danger); display: block; }
+    .alert.success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; display: block; }
+
+    /* ── Success Page ── */
+    .success-page {
+      text-align: center;
+      padding: 56px 24px;
+      display: none;
+    }
+    .success-page .tick {
+      width: 64px;
+      height: 64px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success-page .tick svg { width: 32px; height: 32px; }
+    .success-page h2 { color: var(--secondary); font-size: 1.4rem; margin-bottom: 10px; }
+    .success-page p { color: var(--muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto 24px; }
+    .success-page .ref { font-size: 0.85rem; background: var(--bg); border-radius: var(--radius); padding: 10px 20px; display: inline-block; color: var(--text); font-weight: 600; }
+    .success-page .btn-apply-again {
+      margin-top: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 9px 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ Portal Header ══ -->
+<header class="portal-header" role="banner">
+  <div class="header-inner">
+    <!-- Coat-of-Arms placeholder SVG -->
+    <svg class="coa" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="Taita Taveta County">
+      <circle cx="40" cy="40" r="38" fill="#1e6b3d" stroke="#f5a623" stroke-width="3"/>
+      <text x="40" y="33" text-anchor="middle" fill="white" font-size="15" font-weight="800" font-family="sans-serif">TT</text>
+      <text x="40" y="48" text-anchor="middle" fill="#f5a623" font-size="7.5" font-family="sans-serif">COUNTY</text>
+    </svg>
+    <div class="header-text">
+      <div class="county-name">Taita Taveta County</div>
+      <div class="county-sub">VTC Application Portal</div>
+    </div>
+    <nav class="portal-nav" aria-label="Portal Navigation">
+      <a href="/" class="nav-link">Home</a>
+      <a href="#" class="nav-link active">Apply</a>
+      <a href="https://cpits.taitataveta.go.ke" target="_blank" rel="noopener noreferrer" class="nav-link">CPITS</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ Main Content ══ -->
+<main class="page-wrap" role="main">
+  <div class="form-card">
+
+    <!-- Card Header -->
+    <div class="form-card-header">
+      <h1>Vocational Training Center Application</h1>
+    </div>
+
+    <!-- ── Success State (shown after submit) ── -->
+    <div class="success-page" id="successPage" aria-live="polite">
+      <div class="tick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2>Application Submitted!</h2>
+      <p>Your VTC application has been received. You will be contacted once your application has been reviewed by the relevant office.</p>
+      <div class="ref" id="refNumber"></div>
+      <br/>
+      <button class="btn-apply-again" onclick="resetForm()">Submit Another Application</button>
+    </div>
+
+    <!-- ── The Form ── -->
+    <form id="vtcForm" novalidate>
+      <div class="form-card-body">
+
+        <!-- Global Error Banner -->
+        <div class="alert" id="globalAlert" role="alert"></div>
+
+        <!-- Intro -->
+        <div class="intro-banner">
+          <p>Welcome to the <strong>Taita Taveta County</strong> VTC Application Portal. Complete all required fields (<span style="color:#f5a623;font-weight:700;">*</span>) to submit your application.</p>
+          <p>Have soft copies of your <strong>National ID / Birth Certificate</strong> and <strong>Academic Certificate</strong> ready for upload before you begin.</p>
+        </div>
+
+        <!-- ══ Basic Details ══ -->
+        <h2 class="section-heading">Basic Details</h2>
+        <div class="row col3" style="margin-bottom:16px;">
+          <div class="field" id="f_first_name">
+            <label for="first_name">First Name <span class="req">*</span></label>
+            <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="e.g. John"/>
+            <span class="field-error">First name is required</span>
+          </div>
+          <div class="field">
+            <label for="middle_name">Middle Name</label>
+            <input type="text" id="middle_name" name="middle_name" autocomplete="additional-name" placeholder="Optional"/>
+          </div>
+          <div class="field" id="f_last_name">
+            <label for="last_name">Last Name <span class="req">*</span></label>
+            <input type="text" id="last_name" name="last_name" autocomplete="family-name" placeholder="e.g. Doe"/>
+            <span class="field-error">Last name is required</span>
+          </div>
+        </div>
+        <div class="row col3">
+          <div class="field" id="f_phone">
+            <label for="phone_number">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone_number" name="phone_number" autocomplete="tel" placeholder="07XXXXXXXX"/>
+            <span class="field-error">Enter a valid Kenyan phone number</span>
+          </div>
+          <div class="field" id="f_email">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com"/>
+            <span class="field-error">Enter a valid email address</span>
+          </div>
+          <div class="field" id="f_qualification">
+            <label for="highest_academic_qualification">Highest Academic Qualification <span class="req">*</span></label>
+            <select id="highest_academic_qualification" name="highest_academic_qualification">
+              <option value="">-- Select --</option>
+              <option>KCPE</option>
+              <option>KCSE</option>
+              <option>Certificate</option>
+              <option>Diploma</option>
+              <option>Degree</option>
+              <option>Masters</option>
+              <option>PhD</option>
+            </select>
+            <span class="field-error">Please select a qualification</span>
+          </div>
+        </div>
+
+        <!-- ══ Residence Details ══ -->
+        <h2 class="section-heading" style="margin-top:28px;">Residence Details</h2>
+        <div class="row" style="max-width:340px;">
+          <div class="field" id="f_county_resident">
+            <label for="county_resident">Are you a resident of Taita Taveta County? <span class="req">*</span></label>
+            <select id="county_resident" name="county_resident">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+            <span class="field-error">Please select an option</span>
+          </div>
+        </div>
+
+        <!-- ══ Contact Details ══ -->
+        <h2 class="section-heading">Contact Details</h2>
+        <div class="row col2" style="margin-bottom:16px;">
+          <div class="field" id="f_contact_person">
+            <label for="contact_person">Contact Person <span class="req">*</span></label>
+            <input type="text" id="contact_person" name="contact_person" placeholder="Full name"/>
+            <span class="field-error">Contact person is required</span>
+          </div>
+          <div class="field" id="f_relationship">
+            <label for="relationship">Relationship <span class="req">*</span></label>
+            <select id="relationship" name="relationship">
+              <option value="">-- Select --</option>
+              <option>Parent</option>
+              <option>Guardian</option>
+              <option>Sibling</option>
+              <option>Spouse</option>
+              <option>Friend</option>
+              <option>Other</option>
+            </select>
+            <span class="field-error">Please select a relationship</span>
+          </div>
+        </div>
+        <div class="row" style="max-width:340px;">
+          <div class="field" id="f_contact_phone">
+            <label for="contact_phone_number">Contact Phone Number <span class="req">*</span></label>
+            <input type="tel" id="contact_phone_number" name="contact_phone_number" placeholder="07XXXXXXXX"/>
+            <span class="field-error">Enter a valid Kenyan phone number</span>
+          </div>
+        </div>
+
+        <!-- ══ Disability ══ -->
+        <h2 class="section-heading red">Disability</h2>
+        <div class="row" style="max-width:340px;">
+          <div class="field" id="f_disability">
+            <label for="has_disability">Do you have any form of Disability? <span class="req">*</span></label>
+            <select id="has_disability" name="has_disability">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+            <span class="field-error">Please select an option</span>
+          </div>
+        </div>
+
+        <!-- ══ Course Details ══ -->
+        <h2 class="section-heading">Course Details</h2>
+        <div class="row col2" style="margin-bottom:16px;">
+          <div class="field" id="f_intake">
+            <label for="intake_cycle">Intake Cycle <span class="req">*</span></label>
+            <select id="intake_cycle" name="intake_cycle">
+              <option value="">-- Loading... --</option>
+            </select>
+            <span class="field-error">Please select an intake cycle</span>
+          </div>
+          <div class="field" id="f_vtc">
+            <label for="vtc">Vocational Training Center <span class="req">*</span></label>
+            <select id="vtc" name="vtc">
+              <option value="">-- Loading... --</option>
+            </select>
+            <span class="field-error">Please select a VTC</span>
+          </div>
+        </div>
+        <div class="row col2" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="vtc_sub_county">VTC Located In Sub-County</label>
+            <input type="text" id="vtc_sub_county" name="vtc_sub_county" readonly disabled placeholder="Auto-filled"/>
+          </div>
+          <div class="field">
+            <label for="vtc_ward">VTC Located In Ward</label>
+            <input type="text" id="vtc_ward" name="vtc_ward" readonly disabled placeholder="Auto-filled"/>
+          </div>
+        </div>
+        <div class="row col2" style="margin-bottom:16px;">
+          <div class="field" id="f_course">
+            <label for="course">Course Applying For <span class="req">*</span></label>
+            <span class="hint">Select the Vocational Training Center first</span>
+            <select id="course" name="course" disabled>
+              <option value="">-- Select VTC first --</option>
+            </select>
+            <span class="field-error">Please select a course</span>
+          </div>
+          <div class="field">
+            <label for="course_name">Course Name</label>
+            <input type="text" id="course_name" name="course_name" readonly disabled placeholder="Auto-filled"/>
+          </div>
+        </div>
+        <div class="row" style="max-width:340px;">
+          <div class="field" id="f_grade_test">
+            <label for="government_grade_test_level">Government Grade Test (Level) <span class="req">*</span></label>
+            <select id="government_grade_test_level" name="government_grade_test_level">
+              <option value="">-- Select --</option>
+              <option>Grade 1</option>
+              <option>Grade 2</option>
+              <option>Grade 3</option>
+              <option>Grade 4</option>
+              <option>Not Applicable</option>
+            </select>
+            <span class="field-error">Please select a grade test level</span>
+          </div>
+        </div>
+
+        <!-- ══ Attachments ══ -->
+        <h2 class="section-heading">Attachments</h2>
+        <div class="row col2">
+          <!-- National ID -->
+          <div class="field" id="f_national_id">
+            <label>National Identification Card or Birth Certificate <span class="req">*</span></label>
+            <div class="attach-wrap">
+              <label class="attach-btn" id="idLabel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Attach
+                <input type="file" id="national_id_file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this,'idName','f_national_id')"/>
+              </label>
+              <span class="attach-name" id="idName">No file selected</span>
+            </div>
+            <span class="field-error">This document is required</span>
+          </div>
+
+          <!-- Academic Certificate -->
+          <div class="field" id="f_academic_cert">
+            <label>Highest Academic Certificate <span class="req">*</span></label>
+            <div class="attach-wrap">
+              <label class="attach-btn" id="certLabel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Attach
+                <input type="file" id="academic_cert_file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this,'certName','f_academic_cert')"/>
+              </label>
+              <span class="attach-name" id="certName">No file selected</span>
+            </div>
+            <span class="field-error">This document is required</span>
+          </div>
+        </div>
+
+        <!-- VTC Manager (read-only, auto-filled) -->
+        <div class="row col3" style="margin-top:16px;">
+          <div class="field">
+            <label for="vtc_manager_name">VTC Manager Name</label>
+            <input type="text" id="vtc_manager_name" name="vtc_manager_name" readonly disabled placeholder="Auto-filled"/>
+          </div>
+          <div class="field">
+            <label for="vtc_manager_phone">VTC Manager Phone Number</label>
+            <input type="text" id="vtc_manager_phone" name="vtc_manager_phone" readonly disabled placeholder="Auto-filled"/>
+          </div>
+          <div class="field">
+            <label for="vtc_manager_email">VTC Manager Email</label>
+            <input type="text" id="vtc_manager_email" name="vtc_manager_email" readonly disabled placeholder="Auto-filled"/>
+          </div>
+        </div>
+
+        <!-- ══ Approval Status ══ -->
+        <h2 class="section-heading caps" style="margin-top:32px;">Approval Status</h2>
+        <div class="field">
+          <label for="application_status">Application Status</label>
+          <span class="status-badge" id="application_status">New</span>
+        </div>
+
+      </div><!-- /form-card-body -->
+
+      <!-- Footer Buttons -->
+      <div class="form-footer">
+        <button type="button" class="btn-discard" id="discardBtn">Discard</button>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span id="submitLabel">Submit</span>
+          <span class="spinner" id="submitSpinner" style="display:none;"></span>
+        </button>
+      </div>
+
+    </form><!-- /vtcForm -->
+
+  </div><!-- /form-card -->
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   VTC Application Portal – Frontend Script
+   Remote Frappe server: http://45.90.123.75:8002
+   ═══════════════════════════════════════════════════════════════ */
+
+const BASE_URL = "http://45.90.123.75:8002";
+
+/* ── Helpers ──────────────────────────────────────────────── */
+function apiGet(doctype, params) {
+  const qs = new URLSearchParams(params || {}).toString();
+  const url = `${BASE_URL}/api/resource/${encodeURIComponent(doctype)}${qs ? "?" + qs : ""}`;
+  return fetch(url, { credentials: "include" }).then(r => r.json());
+}
+
+function apiGetDoc(doctype, name) {
+  return fetch(`${BASE_URL}/api/resource/${encodeURIComponent(doctype)}/${encodeURIComponent(name)}`, {
+    credentials: "include"
+  }).then(r => r.json());
+}
+
+function populateSelect(selectEl, items, valueKey, labelKey) {
+  const prev = selectEl.value;
+  selectEl.innerHTML = `<option value="">-- Select --</option>`;
+  (items || []).forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item[valueKey];
+    opt.textContent = item[labelKey] || item[valueKey];
+    selectEl.appendChild(opt);
+  });
+  if (prev) selectEl.value = prev;
+}
+
+/* ── Phone & Email validation ─────────────────────────────── */
+function isValidKenyanPhone(v) {
+  return /^(\+?254|0)\d{9}$/.test(v.replace(/[\s\-()]/g, ""));
+}
+function isValidEmail(v) {
+  return /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(v);
+}
+
+/* ── Alert banner ─────────────────────────────────────────── */
+function showAlert(msg, type) {
+  const el = document.getElementById("globalAlert");
+  el.textContent = msg;
+  el.className = "alert " + (type || "error");
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function clearAlert() {
+  const el = document.getElementById("globalAlert");
+  el.className = "alert";
+  el.textContent = "";
+}
+
+/* ── File Handling ────────────────────────────────────────── */
+function handleFileSelect(input, nameId, fieldId) {
+  const span = document.getElementById(nameId);
+  if (input.files && input.files[0]) {
+    span.textContent = input.files[0].name;
+    span.className = "attach-name has-file";
+    document.getElementById(fieldId).classList.remove("invalid");
+  } else {
+    span.textContent = "No file selected";
+    span.className = "attach-name";
+  }
+}
+
+/* Upload a single file to the remote Frappe server and return the URL */
+async function uploadFile(file) {
+  const fd = new FormData();
+  fd.append("file", file, file.name);
+  fd.append("is_private", "0");
+  fd.append("doctype", "VTC Application");
+  fd.append("fieldname", "file_upload");
+
+  const res = await fetch(`${BASE_URL}/api/method/upload_file`, {
+    method: "POST",
+    credentials: "include",
+    body: fd
+  });
+  const data = await res.json();
+  if (data.message && data.message.file_url) return data.message.file_url;
+  throw new Error(data.exc_type || "File upload failed");
+}
+
+/* ── Load dropdown data on page load ─────────────────────── */
+async function loadDropdowns() {
+  try {
+    // Intake Cycles (active only)
+    const icRes = await apiGet("VTC Intake Cycle", {
+      fields: JSON.stringify(["name"]),
+      filters: JSON.stringify([["is_active", "=", 1]]),
+      limit_page_length: 100
+    });
+    const icSel = document.getElementById("intake_cycle");
+    if (icRes.data && icRes.data.length) {
+      populateSelect(icSel, icRes.data, "name", "name");
+    } else {
+      icSel.innerHTML = `<option value="">-- No active cycles --</option>`;
+    }
+  } catch (_) {
+    document.getElementById("intake_cycle").innerHTML = `<option value="">-- Could not load --</option>`;
+  }
+
+  try {
+    // VTCs
+    const vtcRes = await apiGet("Vocational Training Center", {
+      fields: JSON.stringify(["name"]),
+      limit_page_length: 500,
+      order_by: "name asc"
+    });
+    const vtcSel = document.getElementById("vtc");
+    if (vtcRes.data && vtcRes.data.length) {
+      populateSelect(vtcSel, vtcRes.data, "name", "name");
+      vtcSel.innerHTML = `<option value="">-- Select VTC --</option>` + vtcSel.innerHTML.replace(`<option value="">-- Select --</option>`, "");
+    } else {
+      vtcSel.innerHTML = `<option value="">-- No VTCs found --</option>`;
+    }
+  } catch (_) {
+    document.getElementById("vtc").innerHTML = `<option value="">-- Could not load --</option>`;
+  }
+}
+
+/* ── VTC selection → auto-fill sub-county, ward, manager ─── */
+document.getElementById("vtc").addEventListener("change", async function () {
+  const vtcName = this.value;
+  const courseSel = document.getElementById("course");
+
+  // Clear dependent fields
+  ["vtc_sub_county","vtc_ward","vtc_manager_name","vtc_manager_phone","vtc_manager_email"]
+    .forEach(id => { document.getElementById(id).value = ""; });
+  courseSel.innerHTML = `<option value="">-- Select --</option>`;
+  courseSel.disabled = true;
+  document.getElementById("course_name").value = "";
+
+  if (!vtcName) return;
+
+  try {
+    const doc = await apiGetDoc("Vocational Training Center", vtcName);
+    if (doc.data) {
+      const d = doc.data;
+      document.getElementById("vtc_sub_county").value  = d.sub_county    || "";
+      document.getElementById("vtc_ward").value         = d.ward           || "";
+      document.getElementById("vtc_manager_name").value = d.manager_name   || "";
+      document.getElementById("vtc_manager_phone").value= d.manager_phone  || "";
+      document.getElementById("vtc_manager_email").value= d.manager_email  || "";
+    }
+  } catch (_) { /* non-critical */ }
+
+  // Load courses for this VTC
+  try {
+    const cRes = await apiGet("VTC Course", {
+      fields: JSON.stringify(["name", "course_name"]),
+      filters: JSON.stringify([["vtc", "=", vtcName]]),
+      limit_page_length: 200,
+      order_by: "course_name asc"
+    });
+    if (cRes.data && cRes.data.length) {
+      populateSelect(courseSel, cRes.data, "name", "course_name");
+      courseSel.disabled = false;
+    } else {
+      courseSel.innerHTML = `<option value="">-- No courses for this VTC --</option>`;
+    }
+  } catch (_) {
+    courseSel.innerHTML = `<option value="">-- Could not load courses --</option>`;
+  }
+});
+
+/* ── Course selection → auto-fill course name ─────────────── */
+document.getElementById("course").addEventListener("change", async function () {
+  const courseId = this.value;
+  document.getElementById("course_name").value = "";
+  if (!courseId) return;
+  try {
+    const doc = await apiGetDoc("VTC Course", courseId);
+    if (doc.data) {
+      document.getElementById("course_name").value = doc.data.course_name || "";
+    }
+  } catch (_) { /* non-critical */ }
+});
+
+/* ── Inline validation ────────────────────────────────────── */
+function validateForm() {
+  let valid = true;
+
+  function req(fieldId, inputId) {
+    const el = document.getElementById(inputId);
+    const wrap = document.getElementById(fieldId);
+    if (!el || !el.value.trim()) {
+      wrap && wrap.classList.add("invalid");
+      valid = false;
+    } else {
+      wrap && wrap.classList.remove("invalid");
+    }
+  }
+
+  function phoneCheck(fieldId, inputId) {
+    const el = document.getElementById(inputId);
+    const wrap = document.getElementById(fieldId);
+    if (!el || !isValidKenyanPhone(el.value.trim())) {
+      wrap && wrap.classList.add("invalid");
+      valid = false;
+    } else {
+      wrap && wrap.classList.remove("invalid");
+    }
+  }
+
+  function emailCheck(fieldId, inputId) {
+    const el = document.getElementById(inputId);
+    const wrap = document.getElementById(fieldId);
+    if (!el || !isValidEmail(el.value.trim())) {
+      wrap && wrap.classList.add("invalid");
+      valid = false;
+    } else {
+      wrap && wrap.classList.remove("invalid");
+    }
+  }
+
+  function fileCheck(fieldId, fileInputId) {
+    const el = document.getElementById(fileInputId);
+    const wrap = document.getElementById(fieldId);
+    if (!el || !el.files || !el.files[0]) {
+      wrap && wrap.classList.add("invalid");
+      valid = false;
+    } else {
+      wrap && wrap.classList.remove("invalid");
+    }
+  }
+
+  req("f_first_name",    "first_name");
+  req("f_last_name",     "last_name");
+  phoneCheck("f_phone",  "phone_number");
+  emailCheck("f_email",  "email");
+  req("f_qualification", "highest_academic_qualification");
+  req("f_county_resident","county_resident");
+  req("f_contact_person","contact_person");
+  req("f_relationship",  "relationship");
+  phoneCheck("f_contact_phone","contact_phone_number");
+  req("f_disability",    "has_disability");
+  req("f_intake",        "intake_cycle");
+  req("f_vtc",           "vtc");
+  req("f_course",        "course");
+  req("f_grade_test",    "government_grade_test_level");
+  fileCheck("f_national_id",   "national_id_file");
+  fileCheck("f_academic_cert", "academic_cert_file");
+
+  return valid;
+}
+
+/* ── Form Submission ──────────────────────────────────────── */
+document.getElementById("vtcForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  clearAlert();
+
+  if (!validateForm()) {
+    showAlert("Please fill in all required fields highlighted below.", "error");
+    // Scroll to first invalid field
+    const first = document.querySelector(".field.invalid");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const submitBtn   = document.getElementById("submitBtn");
+  const submitLabel = document.getElementById("submitLabel");
+  const spinner     = document.getElementById("submitSpinner");
+  submitBtn.disabled  = true;
+  submitLabel.textContent = "Submitting…";
+  spinner.style.display = "inline-block";
+
+  try {
+    // 1. Upload files
+    const idFile   = document.getElementById("national_id_file").files[0];
+    const certFile = document.getElementById("academic_cert_file").files[0];
+
+    let idUrl = "", certUrl = "";
+    try {
+      idUrl   = await uploadFile(idFile);
+      certUrl = await uploadFile(certFile);
+    } catch (uploadErr) {
+      // If upload_file requires auth, fall back to sending file names only
+      console.warn("File upload skipped:", uploadErr.message);
+      idUrl   = idFile.name;
+      certUrl = certFile.name;
+    }
+
+    // 2. Build payload
+    const payload = {
+      doctype: "VTC Application",
+      first_name:                    document.getElementById("first_name").value.trim(),
+      middle_name:                   document.getElementById("middle_name").value.trim(),
+      last_name:                     document.getElementById("last_name").value.trim(),
+      phone_number:                  document.getElementById("phone_number").value.trim(),
+      email:                         document.getElementById("email").value.trim(),
+      highest_academic_qualification:document.getElementById("highest_academic_qualification").value,
+      county_resident:               document.getElementById("county_resident").value,
+      contact_person:                document.getElementById("contact_person").value.trim(),
+      relationship:                  document.getElementById("relationship").value,
+      contact_phone_number:          document.getElementById("contact_phone_number").value.trim(),
+      has_disability:                document.getElementById("has_disability").value,
+      intake_cycle:                  document.getElementById("intake_cycle").value,
+      vtc:                           document.getElementById("vtc").value,
+      vtc_sub_county:                document.getElementById("vtc_sub_county").value,
+      vtc_ward:                      document.getElementById("vtc_ward").value,
+      course:                        document.getElementById("course").value,
+      course_name:                   document.getElementById("course_name").value,
+      government_grade_test_level:   document.getElementById("government_grade_test_level").value,
+      national_id_or_birth_cert:     idUrl,
+      academic_certificate:          certUrl,
+      vtc_manager_name:              document.getElementById("vtc_manager_name").value,
+      vtc_manager_phone:             document.getElementById("vtc_manager_phone").value,
+      vtc_manager_email:             document.getElementById("vtc_manager_email").value,
+      application_status:            "New"
+    };
+
+    // 3. POST to Frappe REST API
+    const res = await fetch(`${BASE_URL}/api/resource/VTC Application`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-Frappe-CSRF-Token": "fetch"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (res.ok && data.data && data.data.name) {
+      // Show success
+      document.getElementById("vtcForm").style.display = "none";
+      document.getElementById("refNumber").textContent = "Reference: " + data.data.name;
+      document.getElementById("successPage").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const errMsg = (data.exception || data.exc_type || (data._server_messages && JSON.parse(data._server_messages)[0]) || "Submission failed. Please try again.");
+      showAlert(typeof errMsg === "string" ? errMsg : JSON.stringify(errMsg), "error");
+    }
+
+  } catch (err) {
+    showAlert("Network error: " + err.message + ". Please check your connection and try again.", "error");
+  } finally {
+    submitBtn.disabled  = false;
+    submitLabel.textContent = "Submit";
+    spinner.style.display = "none";
+  }
+});
+
+/* ── Discard / Reset ──────────────────────────────────────── */
+document.getElementById("discardBtn").addEventListener("click", function () {
+  if (confirm("Discard this application? All entered data will be lost.")) {
+    resetForm();
+  }
+});
+
+function resetForm() {
+  document.getElementById("vtcForm").reset();
+  document.getElementById("vtcForm").style.display = "block";
+  document.getElementById("successPage").style.display = "none";
+  document.getElementById("course").disabled = true;
+  document.getElementById("course").innerHTML = `<option value="">-- Select VTC first --</option>`;
+  document.getElementById("course_name").value = "";
+  ["vtc_sub_county","vtc_ward","vtc_manager_name","vtc_manager_phone","vtc_manager_email"]
+    .forEach(id => { document.getElementById(id).value = ""; });
+  document.querySelectorAll(".field.invalid").forEach(f => f.classList.remove("invalid"));
+  document.getElementById("idName").textContent   = "No file selected";
+  document.getElementById("certName").textContent = "No file selected";
+  document.getElementById("idName").className   = "attach-name";
+  document.getElementById("certName").className = "attach-name";
+  clearAlert();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ── Bootstrap ────────────────────────────────────────────── */
+loadDropdowns();
+</script>
+</body>
+</html>

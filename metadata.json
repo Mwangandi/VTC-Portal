@@ -1,0 +1,6 @@
+{
+  "name": "VTC Portal",
+  "description": "Taita Taveta County Vocational Training Center (VTC) Application and Student/Staff Portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,191 @@
+/* Student Applications Page Stylesheet */
+
+.apps-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 3.5rem;
+  font-family: var(--font, 'Work Sans', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header style mechanics */
+.apps-header {
+  margin-bottom: 0.5rem;
+}
+
+.apps-title {
+  font-family: var(--font-heading, 'Varela Round', system-ui, sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.apps-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Applications Cards and items */
+.apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.apps-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #d1d9e0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow, 0 2px 8px rgba(0,0,0,.08));
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.apps-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.apps-card__meta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.apps-card__id {
+  font-size: 0.75rem;
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--text-muted, #6c757d);
+}
+
+.apps-card__divider {
+  font-size: 0.75rem;
+  color: var(--text-muted, #cbd5e1);
+}
+
+.apps-card__date {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6c757d);
+  font-weight: 500;
+}
+
+.apps-card__course-name {
+  font-family: var(--font-heading, 'Varela Round', system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0.35rem 0 0 0;
+}
+
+/* Status badge mechanics */
+.apps-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.apps-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Content details grid */
+.apps-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f4f8;
+}
+
+.apps-detail-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.apps-detail-dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #6c757d);
+  margin-bottom: 0.2rem;
+}
+
+.apps-detail-dd {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text, #212529);
+  margin: 0;
+}
+
+/* Loading or Empty State fallback views */
+.apps-state-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #d1d9e0);
+  border-radius: 12px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  box-shadow: var(--shadow, 0 2px 8px rgba(0,0,0,.08));
+}
+
+.apps-spinner {
+  border: 3px solid rgba(30, 107, 61, 0.1);
+  border-top-color: var(--primary, #1e6b3d);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  animation: apps-spin 0.8s linear infinite;
+}
+
+@keyframes apps-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.apps-empty-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted, #6c757d);
+  opacity: 0.6;
+}
+
+.apps-empty-title {
+  font-family: var(--font-heading, 'Varela Round', system-ui, sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary, #0d2b52);
+  margin: 0 0 0.35rem 0;
+}
+
+.apps-empty-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted, #6c757d);
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.45;
+}
